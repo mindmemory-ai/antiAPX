@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antiapx"
+version = "0.1.0"
+description = "APK malware network-traffic analysis library"
+requires-python = ">=3.13"
+dependencies = [
+    "cryptography>=42",
+    "androguard>=4.1",
+    "apkid>=3.2",
+]
+
+[project.optional-dependencies]
+geoip = ["maxminddb>=2.6"]
+
+[project.scripts]
+antiapx = "antiapx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration'"
+markers = [
+    "integration: run against a real AVD (slow, not run by default)",
+]

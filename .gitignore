@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+
+# VirusShare malware test samples (never commit)
+test_samples/
+
+test_output/
+
+# Local reference documents (sensitive, not part of the codebase)
+reference/
+
+data/
+
+# ClamAV signature files (unpacked + generated)
+signatures/
+
+# Runtime SQLite index / report DB (generated artifacts)
+*.db
+
+# Internal documents (design notes, optimization plans, agent-generated plans/specs)
+internal_docs/
+
+# AI agent / tooling artifacts
+.claude/
+.superpowers/
+
+# AI assistant instructions (contains local environment paths)
+CLAUDE.md
